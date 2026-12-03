@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           nvidia-kmod
-Version:        580.196.07
+Version:        580.196.11
 Release:        1%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
@@ -61,6 +61,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Thu Dec 03 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.11-1
+- Update to 580.196.11.
+
 * Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.07-1
 - Update to 580.196.07.
 

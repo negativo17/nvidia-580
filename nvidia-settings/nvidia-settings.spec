@@ -1,5 +1,5 @@
 Name:           nvidia-settings
-Version:        580.196.07
+Version:        580.196.11
 Release:        1%{?dist}
 Summary:        Configure the NVIDIA graphics driver
 Epoch:          3
@@ -133,6 +133,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{name}.metai
 %{_libdir}/libXNVCtrl.so
 
 %changelog
+* Thu Dec 03 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.11-1
+- Update to 580.196.11.
+
 * Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.07-1
 - Update to 580.196.07.
 

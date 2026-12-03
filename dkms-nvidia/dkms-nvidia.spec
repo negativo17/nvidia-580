@@ -2,8 +2,8 @@
 %global dkms_name nvidia
 
 Name:           dkms-%{dkms_name}
-Version:        580.196.07
-Release:        2%{?dist}
+Version:        580.196.11
+Release:        1%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -64,6 +64,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 03 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.11-1
+- Update to 580.196.11.
+
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.07-2
 - Require dkms for the scriptlets.
 
