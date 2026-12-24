@@ -3,7 +3,7 @@
 
 Name:           dkms-%{dkms_name}
 Version:        580.196.11
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -15,6 +15,7 @@ Source0:        %{dkms_name}-kmod-%{version}-x86_64.tar.xz
 Source1:        %{dkms_name}-kmod-%{version}-aarch64.tar.xz
 Source2:        %{name}.conf
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 Provides:       %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
@@ -51,19 +52,18 @@ mkdir -p %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 cp -fr * %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.11-2
+- Use the dkms scriptlet macros.
+
 * Thu Dec 03 2026 Simone Caronni <negativo17@gmail.com> - 3:580.196.11-1
 - Update to 580.196.11.
 
